@@ -52,14 +52,6 @@
         .interactive-table td:hover { background: #e2e6ea; }
         .interactive-table td:hover::after { content: attr(data-tooltip); position: absolute; background: #333; color: #fff; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.8rem; z-index: 10; white-space: nowrap; top: -40px; left: 50%; transform: translateX(-50%); }
 
-        .ai-links-list { list-style: none; padding: 0; margin: 1.5rem 0; }
-        .ai-links-list li { margin-bottom: 1rem; padding: 1rem; background: white; border: 1px solid var(--border); border-radius: var(--radius); transition: border-color 0.3s; }
-        .ai-links-list li:hover { border-color: var(--primary); }
-        .ai-links-list strong { display: block; font-size: 1.05rem; color: var(--primary-dark); margin-bottom: 0.3rem; }
-        .ai-links-list p { font-size: 0.9rem; margin-bottom: 0.5rem; color: #555; }
-        .ai-link { display: inline-block; color: #0056b3; text-decoration: none; font-weight: 600; font-size: 0.9rem; word-break: break-all; }
-        .ai-link:hover { text-decoration: underline; }
-
         .quiz-option { display: block; margin: 0.5rem 0; padding: 1rem; background: white; border: 2px solid var(--border); border-radius: var(--radius); cursor: pointer; transition: all 0.2s; font-size: 0.95rem; }
         .quiz-option:hover { border-color: var(--primary); background: #f1f3f5; }
         .quiz-option.correct { border-color: var(--secondary); background: #d4edda; color: #155724; }
@@ -258,8 +250,8 @@
 
     <section id="mod9">
         <div class="section-header">
-            <h2>Модуль 9. Цифровое здравоохранение и ИИ (Session 2)</h2>
-            <p>Как искусственный интеллект и большие данные меняют медицину</p>
+            <h2>Модуль 9. Цифровое здравоохранение и искусственный интеллект</h2>
+            <p>Как современные технологии меняют медицину</p>
         </div>
         <div class="card">
             <h3>🤖 Факты: Зачем врачу искусственный интеллект?</h3>
@@ -269,19 +261,6 @@
                 <li><strong>Персонализировать лечение:</strong> Подбирать терапию на основе генетических мутаций конкретного пациента, а не усредненных данных.</li>
                 <li><strong>Улучшать диагностику:</strong> Нейросети распознают опухоли на снимках иногда точнее, чем опытные рентгенологи.</li>
                 <li><strong>Ускорять разработку лекарств:</strong> Моделирование действия препаратов на молекулярном уровне.</li>
-            </ul>
-        </div>
-        <div class="card" style="background: #f0f7ff;">
-            <h3>🔗 Активные ссылки из презентации Ахметова (Обновлено)</h3>
-            <p>Некоторые компании из оригинальной презентации были куплены или закрыты. Вот актуальные ссылки на работающие сервисы:</p>
-            <ul class="ai-links-list">
-                <li><strong>CareSkore</strong><p>Создает прогноз на основании медицинских записей пациентов.</p><a href="https://www.careskore.com/" target="_blank" rel="noopener noreferrer" class="ai-link">Перейти на сайт careskore.com</a></li>
-                <li><strong>Zephyr Health (теперь часть Anju Software)</strong><p>Помогает врачам подобрать подходящие методы лечения.</p><a href="https://anjusoftware.com/" target="_blank" rel="noopener noreferrer" class="ai-link">Перейти на сайт anjusoftware.com</a></li>
-                <li><strong>Deep Genomics</strong><p>Помогает понять преимущества и недостатки генетических мутаций.</p><a href="https://www.deepgenomics.com/" target="_blank" rel="noopener noreferrer" class="ai-link">Перейти на сайт deepgenomics.com</a></li>
-                <li><strong>Da Vinci Surgical System</strong><p>Роботизированная хирургическая система.</p><a href="https://www.intuitive.com/en-us/products-and-services/da-vinci" target="_blank" rel="noopener noreferrer" class="ai-link">Перейти на сайт Da Vinci</a></li>
-                <li><strong>IBM Watson Health (теперь Merative)</strong><p>Система когнитивного компьютинга для анализа медицинских данных.</p><a href="https://www.merative.com/" target="_blank" rel="noopener noreferrer" class="ai-link">Перейти на сайт merative.com</a></li>
-                <li><strong>Enlitic</strong><p>Использует технологию глубокого обучения для анализа медицинских изображений.</p><a href="https://www.enlitic.com/" target="_blank" rel="noopener noreferrer" class="ai-link">Перейти на сайт enlitic.com</a></li>
-                <li><strong>Butterfly Network</strong><p>Предлагает портативное УЗИ-устройство.</p><a href="https://www.butterflynetwork.com/" target="_blank" rel="noopener noreferrer" class="ai-link">Перейти на сайт butterflynetwork.com</a></li>
             </ul>
         </div>
     </section>
@@ -305,7 +284,7 @@
         </div>
     </section>
 
-    <!-- ОБНОВЛЕННЫЙ БЛОК ЗАГРУЗОК (ОСТАЛОСЬ 8 ЛЕКЦИЙ) -->
+    <!-- ОБНОВЛЕННЫЙ БЛОК ЗАГРУЗОК С ПРАВИЛЬНОЙ НУМЕРАЦИЕЙ 1-8 -->
     <section id="downloads">
         <div class="section-header">
             <h2>Центр загрузок: 8 лекций</h2>
@@ -316,10 +295,10 @@
             <div class="download-item"><h4>📈 2. Средние величины</h4><button class="btn btn-primary" onclick="downloadFile('srednie-velichiny.ppt')">Скачать</button></div>
             <div class="download-item"><h4>⚖️ 3. Относительные величины</h4><button class="btn btn-primary" onclick="downloadFile('otnositelnye-velichiny.ppt')">Скачать</button></div>
             <div class="download-item"><h4>📋 4. Таблицы и графики</h4><button class="btn btn-primary" onclick="downloadFile('tablitsy-i-grafiki.ppt')">Скачать</button></div>
-            <div class="download-item"><h4>🔗 6. Корреляция и регрессия</h4><button class="btn btn-primary" onclick="downloadFile('korrelyatsiya-i-regressiya.ppt')">Скачать</button></div>
-            <div class="download-item"><h4>📉 7. Дисперсионный анализ</h4><button class="btn btn-primary" onclick="downloadFile('dispersionnyy-analiz.ppt')">Скачать</button></div>
-            <div class="download-item"><h4>🏥 8. Методические подходы</h4><button class="btn btn-primary" onclick="downloadFile('metodicheskie-podhody.ppt')">Скачать</button></div>
-            <div class="download-item"><h4>👶 9. Анализ демографии</h4><button class="btn btn-primary" onclick="downloadFile('analiz-demografii.ppt')">Скачать</button></div>
+            <div class="download-item"><h4>🔗 5. Корреляция и регрессия</h4><button class="btn btn-primary" onclick="downloadFile('korrelyatsiya-i-regressiya.ppt')">Скачать</button></div>
+            <div class="download-item"><h4>📉 6. Дисперсионный анализ</h4><button class="btn btn-primary" onclick="downloadFile('dispersionnyy-analiz.ppt')">Скачать</button></div>
+            <div class="download-item"><h4>🏥 7. Методические подходы</h4><button class="btn btn-primary" onclick="downloadFile('metodicheskie-podhody.ppt')">Скачать</button></div>
+            <div class="download-item"><h4>👶 8. Анализ демографии</h4><button class="btn btn-primary" onclick="downloadFile('analiz-demografii.ppt')">Скачать</button></div>
         </div>
     </section>
 </div>
