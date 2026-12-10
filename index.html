@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Медицинская статистика РК: Интерактивный курс</title>
+    <style>
+        :root {
+            --primary: #0056b3;
+            --primary-dark: #003d82;
+            --secondary: #28a745;
+            --secondary-dark: #218838;
+            --bg-light: #f8f9fa;
+            --text-dark: #343a40;
+            --border: #dee2e6;
+            --radius: 10px;
+            --shadow: 0 5px 15px rgba(0,0,0,0.08);
+            --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font); line-height: 1.7; color: var(--text-dark); background-color: #fff; scroll-behavior: smooth; }
+        
+        header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 3rem 2rem; text-align: center; }
+        header h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        header p { font-size: 1.1rem; opacity: 0.9; max-width: 800px; margin: 0 auto 1.5rem; }
+        
+        .nav-menu { background: #fff; padding: 1rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; }
+        .nav-menu a { text-decoration: none; color: var(--primary-dark); font-weight: 600; font-size: 0.85rem; padding: 0.5rem 1rem; border-radius: 20px; background: var(--bg-light); transition: all 0.2s; }
+        .nav-menu a:hover { background: var(--primary); color: white; }
+        
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+        section { padding: 3rem 0; border-bottom: 2px dashed var(--border); }
+        section:last-of-type { border-bottom: none; }
+        
+        .section-header { margin-bottom: 2rem; }
+        .section-header h2 { font-size: 1.8rem; color: var(--primary); margin-bottom: 0.5rem; }
+        .section-header p { color: #6c757d; font-size: 1.05rem; }
+        
+        .card { background: var(--bg-light); padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid #e9ecef; margin-bottom: 1.5rem; }
+        .card h3 { margin-bottom: 1rem; color: var(--primary-dark); font-size: 1.3rem; }
+        .card p { margin-bottom: 1rem; font-size: 0.98rem; }
+        .card ul, .card ol { margin-left: 1.5rem; margin-bottom: 1rem; font-size: 0.98rem; }
+        .card li { margin-bottom: 0.5rem; }
+
+        .example-box { background: #e7f1ff; border-left: 4px solid var(--primary); padding: 1rem 1.5rem; border-radius: 4px; margin: 1rem 0; font-size: 0.95rem; }
+        .example-box strong { color: var(--primary-dark); }
+        
+        .interactive-table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: white; font-size: 0.9rem; }
+        .interactive-table th, .interactive-table td { border: 1px solid var(--border); padding: 0.8rem; text-align: center; position: relative; }
+        .interactive-table th { background: var(--primary); color: white; }
+        .interactive-table td { cursor: help; }
+        .interactive-table td:hover { background: #e2e6ea; }
+        .interactive-table td:hover::after { content: attr(data-tooltip); position: absolute; background: #333; color: #fff; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.8rem; z-index: 10; white-space: nowrap; top: -40px; left: 50%; transform: translateX(-50%); }
+
+        .ai-links-list { list-style: none; padding: 0; margin: 1.5rem 0; }
+        .ai-links-list li { margin-bottom: 1rem; padding: 1rem; background: white; border: 1px solid var(--border); border-radius: var(--radius); transition: border-color 0.3s; }
+        .ai-links-list li:hover { border-color: var(--primary); }
+        .ai-links-list strong { display: block; font-size: 1.05rem; color: var(--primary-dark); margin-bottom: 0.3rem; }
+        .ai-links-list p { font-size: 0.9rem; margin-bottom: 0.5rem; color: #555; }
+        .ai-link { display: inline-block; color: #0056b3; text-decoration: none; font-weight: 600; font-size: 0.9rem; word-break: break-all; }
+        .ai-link:hover { text-decoration: underline; }
+
+        .quiz-option { display: block; margin: 0.5rem 0; padding: 1rem; background: white; border: 2px solid var(--border); border-radius: var(--radius); cursor: pointer; transition: all 0.2s; font-size: 0.95rem; }
+        .quiz-option:hover { border-color: var(--primary); background: #f1f3f5; }
+        .quiz-option.correct { border-color: var(--secondary); background: #d4edda; color: #155724; }
+        .quiz-option.incorrect { border-color: #dc3545; background: #f8d7da; color: #721c24; }
+        .feedback { margin-top: 1rem; font-weight: bold; display: none; padding: 1rem; border-radius: var(--radius); font-size: 0.9rem; }
+        .feedback.success { display: block; background: #d4edda; color: #155724; }
+        .feedback.error { display: block; background: #f8d7da; color: #721c24; }
+
+        .tool-input-group { display: flex; gap: 1rem; margin-bottom: 1rem; }
+        .tool-input-group input { flex: 1; padding: 0.8rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 1rem; }
+        #chart-display { margin-top: 2rem; min-height: 250px; display: flex; align-items: flex-end; gap: 1.5rem; padding: 1.5rem; background: white; border: 1px solid var(--border); border-radius: var(--radius); }
+        .bar { flex: 1; background: linear-gradient(to top, var(--primary), #4da3ff); color: white; text-align: center; padding: 0.5rem; border-radius: 6px 6px 0 0; transition: height 0.6s; display: flex; align-items: flex-end; justify-content: center; font-size: 0.85rem; font-weight: bold; }
+
+        .download-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.2rem; }
+        .download-item { background: var(--bg-light); padding: 1.5rem; border-radius: var(--radius); text-align: center; box-shadow: var(--shadow); border: 1px solid #e9ecef; display: flex; flex-direction: column; justify-content: space-between; }
+        .download-item h4 { margin-bottom: 1rem; font-size: 1rem; }
+        
+        .btn { display: inline-block; padding: 0.7rem 1.5rem; border: none; border-radius: var(--radius); cursor: pointer; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: all 0.3s ease; text-align: center; }
+        .btn-primary { background-color: var(--secondary); color: white; }
+        .btn-primary:hover { background-color: var(--secondary-dark); }
+        .btn-dark { background-color: var(--primary-dark); color: white; }
+
+        footer { background: #212529; color: #adb5bd; text-align: center; padding: 2rem; font-size: 0.9rem; }
+        
+        @media (max-width: 768px) {
+            .tool-input-group { flex-direction: column; }
+            .nav-menu { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Медицинская статистика РК</h1>
+    <p>Полный интерактивный курс по всем разделам статистического анализа в здравоохранении</p>
+</header>
+
+<nav class="nav-menu">
+    <a href="#mod1">1. Основы</a>
+    <a href="#mod2">2. Таблицы и Графики</a>
+    <a href="#mod3">3. Относительные величины</a>
+    <a href="#mod4">4. Средние величины</a>
+    <a href="#mod5">5. Демография</a>
+    <a href="#mod6">6. Дисперсионный анализ</a>
+    <a href="#mod7">7. Корреляция и Регрессия</a>
+    <a href="#mod8">8. Методология</a>
+    <a href="#mod9" style="background: #e7f1ff; color: var(--primary); border: 1px solid var(--primary);">9. ИИ в медицине</a>
+    <a href="#downloads" style="background: var(--secondary); color: white;">⬇ Скачать лекции</a>
+</nav>
+
+<div class="container">
+
+    <!-- МОДУЛИ (остались без изменений, я их не трогал) -->
+    <section id="mod1">
+        <div class="section-header">
+            <h2>Модуль 1. Основы статистики</h2>
+            <p>Базовые понятия и роль статистики в медицине РК</p>
+        </div>
+        <div class="card">
+            <h3>📌 Что такое медицинская статистика?</h3>
+            <p>Это наука, изучающая количественную сторону массовых явлений в здравоохранении. Она позволяет оценить здоровье населения, планировать ресурсы и оценивать эффективность работы медицинских организаций.</p>
+            <div class="example-box">
+                <strong>В Казахстане</strong> основным органом сбора данных является Бюро национальной статистики и Минздрав РК. Ключевые формы отчетности: Форма № 12 (заболеваемость), Форма № 3 (смертность).
+            </div>
+        </div>
+    </section>
+
+    <section id="mod2" style="background: var(--bg-light); padding: 3rem 2rem; border-radius: var(--radius);">
+        <div class="section-header">
+            <h2>Модуль 2. Табличное и графическое представление</h2>
+            <p>Правила построения таблиц и диаграмм</p>
+        </div>
+        <div class="card" style="background: white;">
+            <h3>Анатомия таблицы (наведите курсор)</h3>
+            <table class="interactive-table">
+                <thead>
+                    <tr><th colspan="4" data-tooltip="Общий заголовок">Название таблицы</th></tr>
+                    <tr>
+                        <th data-tooltip="Подлежащее (объект)">Строки (Подлежащее)</th>
+                        <th data-tooltip="Сказуемое (показатель)">Графа 1</th>
+                        <th data-tooltip="Сказуемое (показатель)">Графа 2</th>
+                        <th>Итого</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1. Лечебный</td><td>120</td><td>60%</td><td>120</td></tr>
+                    <tr><td>2. Фармацевтический</td><td>80</td><td>40%</td><td>80</td></tr>
+                    <tr><td><strong>Итого</strong></td><td><strong>200</strong></td><td><strong>100%</strong></td><td><strong>200</strong></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card" style="background: white;">
+            <h3>Виды таблиц</h3>
+            <p><strong>Простые</strong> (один признак), <strong>Групповые</strong> (группировка по одному признаку), <strong>Комбинационные</strong> (два и более связанных признака — самые информативные).</p>
+            <p><strong>Правила:</strong> отсутствие явления — прочерк (-), нет данных — «...» или «н.д.», малые числа — «0,0».</p>
+        </div>
+        <div class="card" style="background: white;">
+            <h3>🛠️ Практика: Постройте диаграмму</h3>
+            <div class="tool-input-group">
+                <input type="text" id="label1" value="Лечебный"><input type="number" id="value1" value="120">
+            </div>
+            <div class="tool-input-group">
+                <input type="text" id="label2" value="Фармацевтический"><input type="number" id="value2" value="80">
+            </div>
+            <div class="tool-input-group">
+                <input type="text" id="label3" value="Стоматологический"><input type="number" id="value3" value="60">
+            </div>
+            <button class="btn btn-dark" style="width: 100%;" onclick="renderChart()">Построить</button>
+            <div id="chart-display"></div>
+        </div>
+    </section>
+
+    <section id="mod3">
+        <div class="section-header">
+            <h2>Модуль 3. Относительные величины</h2>
+            <p>Интенсивные, экстенсивные показатели и показатели наглядности</p>
+        </div>
+        <div class="card">
+            <h3>📊 Основные виды относительных величин</h3>
+            <ul>
+                <li><strong>Интенсивный показатель:</strong> частота явления в среде. (Явление / Среда × 1000). Пример: заболеваемость на 1000 населения.</li>
+                <li><strong>Экстенсивный показатель:</strong> доля части в целом (удельный вес). Пример: доля болезней органов дыхания в структуре заболеваемости.</li>
+                <li><strong>Показатель наглядности:</strong> сравнение с базовым уровнем (принятым за 100%).</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="mod4" style="background: var(--bg-light); padding: 3rem 2rem; border-radius: var(--radius);">
+        <div class="section-header">
+            <h2>Модуль 4. Средние величины</h2>
+            <p>Средняя арифметическая, взвешенная, мода и медиана</p>
+        </div>
+        <div class="card" style="background: white;">
+            <h3>📈 Расчет средних величин</h3>
+            <p><strong>Средняя арифметическая (M)</strong> = сумма всех значений / количество значений. Для сгруппированных данных используется <strong>средняя взвешенная</strong>.</p>
+            <p><strong>Медиана (Me)</strong> — значение, делящее упорядоченный ряд пополам. Используется, если есть выбросы.</p>
+            <p><strong>Мода (Mo)</strong> — наиболее часто встречающееся значение.</p>
+        </div>
+    </section>
+
+    <section id="mod5">
+        <div class="section-header">
+            <h2>Модуль 5. Анализ демографических показателей</h2>
+            <p>Рождаемость, смертность, естественный прирост</p>
+        </div>
+        <div class="card">
+            <h3>👶 Демографические показатели РК</h3>
+            <ul>
+                <li><strong>Рождаемость:</strong> (Число родившихся за год / Среднегодовая численность населения) × 1000.</li>
+                <li><strong>Смертность:</strong> (Число умерших за год / Среднегодовая численность) × 1000.</li>
+                <li><strong>Естественный прирост:</strong> Рождаемость - Смертность.</li>
+                <li><strong>Младенческая смертность:</strong> (Умершие до 1 года / Родившиеся живыми) × 1000.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="mod6" style="background: var(--bg-light); padding: 3rem 2rem; border-radius: var(--radius);">
+        <div class="section-header">
+            <h2>Модуль 6. Дисперсионный анализ (ANOVA)</h2>
+            <p>Сравнение средних значений в нескольких группах</p>
+        </div>
+        <div class="card" style="background: white;">
+            <h3>📉 Что такое ANOVA?</h3>
+            <p>Дисперсионный анализ используется для проверки гипотезы о равенстве средних в трех и более независимых группах. Сравнивается межгрупповая дисперсия с внутригрупповой.</p>
+            <div class="example-box">
+                <strong>Применение:</strong> Сравнение эффективности трех разных препаратов от давления.
+            </div>
+        </div>
+    </section>
+
+    <section id="mod7">
+        <div class="section-header">
+            <h2>Модуль 7. Корреляционный и регрессионный анализ</h2>
+            <p>Выявление связей и прогнозирование</p>
+        </div>
+        <div class="card">
+            <h3>🔗 Корреляция и Регрессия</h3>
+            <p><strong>Корреляция</strong> оценивает силу и направление связи между признаками (коэффициент Пирсона r от -1 до +1).</p>
+            <p><strong>Регрессия</strong> позволяет предсказать значение зависимой переменной (Y) на основе независимой (X). Уравнение: Y = a + bX. Часто выполняется в MS Excel (Пакет «Анализ данных»).</p>
+        </div>
+    </section>
+
+    <section id="mod8" style="background: var(--bg-light); padding: 3rem 2rem; border-radius: var(--radius);">
+        <div class="section-header">
+            <h2>Модуль 8. Методические подходы к анализу</h2>
+            <p>Стандартизация, оценка достоверности</p>
+        </div>
+        <div class="card" style="background: white;">
+            <h3>⚖️ Метод стандартизации</h3>
+            <p>Используется для устранения влияния неоднородности состава населения (например, разного возраста) при сравнении показателей.</p>
+            <div class="example-box">
+                <strong>Пример из РК:</strong> В Костанайской области доля пожилых людей выше (11%), чем в г. Астана (4,6%). Без стандартизации может показаться, что заболеваемость в Костанае выше только из-за того, что там живет больше стариков.
+            </div>
+        </div>
+    </section>
+
+    <section id="mod9">
+        <div class="section-header">
+            <h2>Модуль 9. Цифровое здравоохранение и ИИ (Session 2)</h2>
+            <p>Как искусственный интеллект и большие данные меняют медицину</p>
+        </div>
+        <div class="card">
+            <h3>🤖 Факты: Зачем врачу искусственный интеллект?</h3>
+            <p>Современная медицина генерирует огромные объемы данных (ЭМК, снимки МРТ, генетические тесты). Человек не может обработать их вручную. На помощь приходит ИИ, который позволяет:</p>
+            <ul>
+                <li><strong>Предсказывать риски:</strong> Алгоритмы анализируют историю болезни и прогнозируют вероятность осложнений до их появления.</li>
+                <li><strong>Персонализировать лечение:</strong> Подбирать терапию на основе генетических мутаций конкретного пациента, а не усредненных данных.</li>
+                <li><strong>Улучшать диагностику:</strong> Нейросети распознают опухоли на снимках иногда точнее, чем опытные рентгенологи.</li>
+                <li><strong>Ускорять разработку лекарств:</strong> Моделирование действия препаратов на молекулярном уровне.</li>
+            </ul>
+        </div>
+        <div class="card" style="background: #f0f7ff;">
+            <h3>🔗 Активные ссылки из презентации Ахметова (Обновлено)</h3>
+            <p>Некоторые компании из оригинальной презентации были куплены или закрыты. Вот актуальные ссылки на работающие сервисы:</p>
+            <ul class="ai-links-list">
+                <li><strong>CareSkore</strong><p>Создает прогноз на основании медицинских записей пациентов.</p><a href="https://www.careskore.com/" target="_blank" rel="noopener noreferrer" class="ai-link">Перейти на сайт careskore.com</a></li>
+                <li><strong>Zephyr Health (теперь часть Anju Software)</strong><p>Помогает врачам подобрать подходящие методы лечения.</p><a href="https://anjusoftware.com/" target="_blank" rel="noopener noreferrer" class="ai-link">Перейти на сайт anjusoftware.com</a></li>
+                <li><strong>Deep Genomics</strong><p>Помогает понять преимущества и недостатки генетических мутаций.</p><a href="https://www.deepgenomics.com/" target="_blank" rel="noopener noreferrer" class="ai-link">Перейти на сайт deepgenomics.com</a></li>
+                <li><strong>Da Vinci Surgical System</strong><p>Роботизированная хирургическая система.</p><a href="https://www.intuitive.com/en-us/products-and-services/da-vinci" target="_blank" rel="noopener noreferrer" class="ai-link">Перейти на сайт Da Vinci</a></li>
+                <li><strong>IBM Watson Health (теперь Merative)</strong><p>Система когнитивного компьютинга для анализа медицинских данных.</p><a href="https://www.merative.com/" target="_blank" rel="noopener noreferrer" class="ai-link">Перейти на сайт merative.com</a></li>
+                <li><strong>Enlitic</strong><p>Использует технологию глубокого обучения для анализа медицинских изображений.</p><a href="https://www.enlitic.com/" target="_blank" rel="noopener noreferrer" class="ai-link">Перейти на сайт enlitic.com</a></li>
+                <li><strong>Butterfly Network</strong><p>Предлагает портативное УЗИ-устройство.</p><a href="https://www.butterflynetwork.com/" target="_blank" rel="noopener noreferrer" class="ai-link">Перейти на сайт butterflynetwork.com</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="quiz" style="background: #e7f1ff; padding: 3rem 2rem; border-radius: var(--radius);">
+        <div class="section-header">
+            <h2>Итоговый тест</h2>
+            <p>Проверьте свои знания по всем модулям</p>
+        </div>
+        <div class="card" style="background: white; margin-bottom: 1rem;">
+            <p><strong>Вопрос 1:</strong> Что показывает интенсивный показатель?</p>
+            <div class="quiz-option" onclick="checkAnswer(this, false, 'q1', 'Частоту явления в среде')">Долю части в целом</div>
+            <div class="quiz-option" onclick="checkAnswer(this, true, 'q1', 'Частоту явления в среде')">Частоту явления в среде</div>
+            <div class="feedback" id="feedback-q1"></div>
+        </div>
+        <div class="card" style="background: white;">
+            <p><strong>Вопрос 2:</strong> Какой метод используется для устранения влияния возрастной структуры при сравнении заболеваемости?</p>
+            <div class="quiz-option" onclick="checkAnswer(this, false, 'q2', 'Метод стандартизации')">Дисперсионный анализ</div>
+            <div class="quiz-option" onclick="checkAnswer(this, true, 'q2', 'Метод стандартизации')">Метод стандартизации</div>
+            <div class="feedback" id="feedback-q2"></div>
+        </div>
+    </section>
+
+    <!-- ОБНОВЛЕННЫЙ БЛОК ЗАГРУЗОК ПОД ВАШИ НОВЫЕ НАЗВАНИЯ -->
+    <section id="downloads">
+        <div class="section-header">
+            <h2>Центр загрузок: Все 9 лекций</h2>
+            <p>Скачайте оригинальные презентации PowerPoint</p>
+        </div>
+        <div class="download-grid">
+            <!-- Обратите внимание: я добавил .ppt, так как Windows их скрывает, но на GitHub они должны быть с расширением -->
+            <div class="download-item"><h4>📊 1. Основы статистики</h4><button class="btn btn-primary" onclick="downloadFile('osnovy-statistiki.ppt')">Скачать</button></div>
+            <div class="download-item"><h4>📈 2. Средние величины</h4><button class="btn btn-primary" onclick="downloadFile('srednie-velichiny.ppt')">Скачать</button></div>
+            <div class="download-item"><h4>⚖️ 3. Относительные величины</h4><button class="btn btn-primary" onclick="downloadFile('otnositelnye-velichiny.ppt')">Скачать</button></div>
+            <div class="download-item"><h4>📋 4. Таблицы и графики</h4><button class="btn btn-primary" onclick="downloadFile('tablitsy-i-grafiki.ppt')">Скачать</button></div>
+            <div class="download-item"><h4>🔗 6. Корреляция и регрессия</h4><button class="btn btn-primary" onclick="downloadFile('korrelyatsiya-i-regressiya.ppt')">Скачать</button></div>
+            <div class="download-item"><h4>📉 7. Дисперсионный анализ</h4><button class="btn btn-primary" onclick="downloadFile('dispersionnyy-analiz.ppt')">Скачать</button></div>
+            <div class="download-item"><h4>🏥 8. Методические подходы</h4><button class="btn btn-primary" onclick="downloadFile('metodicheskie-podhody.ppt')">Скачать</button></div>
+            <div class="download-item"><h4>👶 9. Анализ демографии</h4><button class="btn btn-primary" onclick="downloadFile('analiz-demografii.ppt')">Скачать</button></div>
+            <div class="download-item"><h4>🌍 Session 2 (Akhmetov)</h4><button class="btn btn-primary" onclick="downloadFile('session-2-akhmetov.pptx')">Скачать</button></div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>© 2026 Интерактивный курс «Медицинская статистика РК». Все материалы подготовлены для образовательных целей.</p>
+</footer>
+
+<script>
+    function checkAnswer(element, isCorrect, questionId, correctAnswerText) {
+        const parent = element.parentElement;
+        const options = parent.querySelectorAll('.quiz-option');
+        const feedback = parent.querySelector('.feedback');
+        options.forEach(opt => opt.style.pointerEvents = 'none');
+        if (isCorrect) {
+            element.classList.add('correct');
+            feedback.textContent = '✅ Правильно!';
+            feedback.className = 'feedback success';
+        } else {
+            element.classList.add('incorrect');
+            feedback.innerHTML = `❌ Не совсем. <br><strong>Правильный ответ:</strong> ${correctAnswerText}.`;
+            feedback.className = 'feedback error';
+        }
+    }
+
+    function renderChart() {
+        const labels = [document.getElementById('label1').value, document.getElementById('label2').value, document.getElementById('label3').value];
+        const values = [parseFloat(document.getElementById('value1').value) || 0, parseFloat(document.getElementById('value2').value) || 0, parseFloat(document.getElementById('value3').value) || 0];
+        const chartContainer = document.getElementById('chart-display');
+        chartContainer.innerHTML = '';
+        const maxValue = Math.max(...values, 1);
+        values.forEach((val, index) => {
+            const bar = document.createElement('div');
+            bar.className = 'bar';
+            const heightPercent = (val / maxValue) * 100;
+            bar.style.height = `${Math.max(heightPercent, 10)}%`;
+            bar.innerHTML = `<span style="writing-mode: vertical-rl; transform: rotate(180deg);">${labels[index]} (${val})</span>`;
+            chartContainer.appendChild(bar);
+        });
+    }
+
+    function downloadFile(filename) {
+        const link = document.createElement('a');
+        link.href = filename; 
+        link.download = filename; 
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    window.onload = function() { renderChart(); };
+</script>
+</body>
+</html>
