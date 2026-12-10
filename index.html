@@ -29,12 +29,22 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: var(--font); line-height: 1.7; color: var(--text-dark); background-color: #fff; scroll-behavior: smooth; }
         
+        /* Шапка */
         header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 3rem 2rem; text-align: center; }
         header h1 { font-size: 2.5rem; margin-bottom: 1rem; }
         header p { font-size: 1.1rem; opacity: 0.9; max-width: 800px; margin: 0 auto 1.5rem; }
         
-        .nav-menu { background: #fff; padding: 1rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; }
-        .nav-menu a { text-decoration: none; color: var(--primary-dark); font-weight: 600; font-size: 0.85rem; padding: 0.5rem 1rem; border-radius: 20px; background: var(--bg-light); transition: all 0.2s; }
+        /* Навигация */
+        .nav-menu { 
+            background: #fff; padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); 
+            position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+            display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; 
+        }
+        .nav-menu a { 
+            text-decoration: none; color: var(--primary-dark); font-weight: 600; font-size: 0.85rem; 
+            padding: 0.5rem 1rem; border-radius: 20px; background: var(--bg-light); 
+            transition: all 0.2s; white-space: nowrap; 
+        }
         .nav-menu a:hover { background: var(--primary); color: white; }
         
         .container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
@@ -45,6 +55,7 @@
         .section-header h2 { font-size: 1.8rem; color: var(--primary); margin-bottom: 0.5rem; }
         .section-header p { color: #6c757d; font-size: 1.05rem; }
         
+        /* Карточки контента */
         .card { background: var(--bg-light); padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid #e9ecef; margin-bottom: 1.5rem; }
         .card h3 { margin-bottom: 1rem; color: var(--primary-dark); font-size: 1.3rem; }
         .card p { margin-bottom: 1rem; font-size: 0.98rem; }
@@ -54,67 +65,76 @@
         .example-box { background: #e7f1ff; border-left: 4px solid var(--primary); padding: 1rem 1.5rem; border-radius: 4px; margin: 1rem 0; font-size: 0.95rem; }
         .example-box strong { color: var(--primary-dark); }
         
-        .interactive-table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: white; font-size: 0.9rem; }
+        /* Таблицы */
+        .table-wrapper { overflow-x: auto; width: 100%; margin-top: 1rem; border-radius: var(--radius); }
+        .interactive-table { width: 100%; border-collapse: collapse; background: white; font-size: 0.9rem; min-width: 500px; }
         .interactive-table th, .interactive-table td { border: 1px solid var(--border); padding: 0.8rem; text-align: center; position: relative; }
         .interactive-table th { background: var(--primary); color: white; }
         .interactive-table td { cursor: help; }
         .interactive-table td:hover { background: #e2e6ea; }
         .interactive-table td:hover::after { content: attr(data-tooltip); position: absolute; background: #333; color: #fff; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.8rem; z-index: 10; white-space: nowrap; top: -40px; left: 50%; transform: translateX(-50%); }
 
-        .quiz-option { display: block; margin: 0.5rem 0; padding: 1rem; background: white; border: 2px solid var(--border); border-radius: var(--radius); cursor: pointer; transition: all 0.2s; font-size: 0.95rem; }
+        /* Тесты */
+        .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+        .quiz-card { background: white; padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow); display: flex; flex-direction: column; }
+        .quiz-card p { margin-bottom: 1rem; font-size: 1rem; }
+        
+        .quiz-option { display: block; margin: 0.5rem 0; padding: 0.8rem; background: #f8f9fa; border: 2px solid var(--border); border-radius: var(--radius); cursor: pointer; transition: all 0.2s; font-size: 0.95rem; }
         .quiz-option:hover { border-color: var(--primary); background: #f1f3f5; }
         .quiz-option.correct { border-color: var(--secondary); background: #d4edda; color: #155724; }
         .quiz-option.incorrect { border-color: #dc3545; background: #f8d7da; color: #721c24; }
-        .feedback { margin-top: 1rem; font-weight: bold; display: none; padding: 1rem; border-radius: var(--radius); font-size: 0.9rem; }
+        .feedback { margin-top: auto; font-weight: bold; display: none; padding: 0.8rem; border-radius: var(--radius); font-size: 0.9rem; }
         .feedback.success { display: block; background: #d4edda; color: #155724; }
         .feedback.error { display: block; background: #f8d7da; color: #721c24; }
 
+        /* Генератор */
         .tool-input-group { display: flex; gap: 1rem; margin-bottom: 1rem; }
         .tool-input-group input { flex: 1; padding: 0.8rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 1rem; }
-        #chart-display { margin-top: 2rem; min-height: 250px; display: flex; align-items: flex-end; gap: 1.5rem; padding: 1.5rem; background: white; border: 1px solid var(--border); border-radius: var(--radius); }
-        .bar { flex: 1; background: linear-gradient(to top, var(--primary), #4da3ff); color: white; text-align: center; padding: 0.5rem; border-radius: 6px 6px 0 0; transition: height 0.6s; display: flex; align-items: flex-end; justify-content: center; font-size: 0.85rem; font-weight: bold; }
+        #chart-display { margin-top: 2rem; min-height: 250px; display: flex; align-items: flex-end; gap: 1.5rem; padding: 1.5rem; background: white; border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; }
+        .bar { flex: 1; min-width: 50px; background: linear-gradient(to top, var(--primary), #4da3ff); color: white; text-align: center; padding: 0.5rem; border-radius: 6px 6px 0 0; transition: height 0.6s; display: flex; align-items: flex-end; justify-content: center; font-size: 0.85rem; font-weight: bold; }
 
+        /* Загрузки */
         .download-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.2rem; }
         .download-item { background: var(--bg-light); padding: 1.5rem; border-radius: var(--radius); text-align: center; box-shadow: var(--shadow); border: 1px solid #e9ecef; display: flex; flex-direction: column; justify-content: space-between; }
         .download-item h4 { margin-bottom: 1rem; font-size: 1rem; }
         
+        /* Кнопки */
         .btn { display: inline-block; padding: 0.7rem 1.5rem; border: none; border-radius: var(--radius); cursor: pointer; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: all 0.3s ease; text-align: center; }
         .btn-primary { background-color: var(--secondary); color: white; }
         .btn-primary:hover { background-color: var(--secondary-dark); }
         .btn-dark { background-color: var(--primary-dark); color: white; }
 
-        /* Стили для плавающей кнопки WhatsApp */
+        /* Кнопка WhatsApp */
         .whatsapp-float {
-            position: fixed;
-            width: 60px;
-            height: 60px;
-            bottom: 40px;
-            right: 40px;
-            background-color: #25d366;
-            color: #FFF;
-            border-radius: 50px;
-            text-align: center;
-            font-size: 30px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
+            position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px;
+            background-color: #25d366; color: #FFF; border-radius: 50px; text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 1000;
+            display: flex; align-items: center; justify-content: center; text-decoration: none;
             transition: all 0.3s ease;
         }
-        .whatsapp-float:hover {
-            background-color: #128c7e;
-            transform: scale(1.1);
-        }
+        .whatsapp-float:hover { background-color: #128c7e; transform: scale(1.1); }
         .whatsapp-float svg { width: 35px; height: 35px; fill: white; }
 
         footer { background: #212529; color: #adb5bd; text-align: center; padding: 2rem; font-size: 0.9rem; }
         
+        /* Мобильная версия */
         @media (max-width: 768px) {
-            .tool-input-group { flex-direction: column; }
-            .nav-menu { flex-direction: column; align-items: center; }
-            .whatsapp-float { bottom: 20px; right: 20px; width: 50px; height: 50px; }
+            header { padding: 2rem 1rem; }
+            header h1 { font-size: 1.8rem; }
+            header p { font-size: 1rem; }
+            .nav-menu { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; padding: 0.8rem; -webkit-overflow-scrolling: touch; }
+            .nav-menu::-webkit-scrollbar { display: none; }
+            .nav-menu a { font-size: 0.8rem; padding: 0.4rem 0.8rem; }
+            .container { padding: 1rem; }
+            section { padding: 2rem 0; }
+            .card { padding: 1.5rem 1rem; }
+            .section-header h2 { font-size: 1.5rem; }
+            .tool-input-group { flex-direction: column; gap: 0.5rem; }
+            #chart-display { padding: 1rem; gap: 0.5rem; }
+            .bar span { font-size: 0.7rem; }
+            .download-grid { grid-template-columns: 1fr; }
+            .quiz-grid { grid-template-columns: 1fr; }
+            .whatsapp-float { bottom: 15px; right: 15px; width: 50px; height: 50px; }
             .whatsapp-float svg { width: 25px; height: 25px; }
         }
     </style>
@@ -122,8 +142,7 @@
 <body>
 
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KMBH2FB9"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KMBH2FB9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 <header>
@@ -133,12 +152,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <nav class="nav-menu">
     <a href="#mod1">1. Основы</a>
-    <a href="#mod2">2. Таблицы и Графики</a>
-    <a href="#mod3">3. Относительные величины</a>
-    <a href="#mod4">4. Средние величины</a>
+    <a href="#mod2">2. Таблицы</a>
+    <a href="#mod3">3. Относительные</a>
+    <a href="#mod4">4. Средние</a>
     <a href="#mod5">5. Демография</a>
-    <a href="#mod6">6. Дисперсионный анализ</a>
-    <a href="#mod7">7. Корреляция и Регрессия</a>
+    <a href="#mod6">6. Дисперсионный</a>
+    <a href="#mod7">7. Корреляция</a>
     <a href="#mod8">8. Методология</a>
     <a href="#mod9" style="background: #e7f1ff; color: var(--primary); border: 1px solid var(--primary);">9. ИИ в медицине</a>
     <a href="#downloads" style="background: var(--secondary); color: white;">⬇ Скачать лекции</a>
@@ -147,70 +166,49 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="container">
 
     <section id="mod1">
-        <div class="section-header">
-            <h2>Модуль 1. Основы статистики</h2>
-            <p>Базовые понятия и роль статистики в медицине РК</p>
-        </div>
+        <div class="section-header"><h2>Модуль 1. Основы статистики</h2><p>Базовые понятия и роль статистики в медицине РК</p></div>
         <div class="card">
             <h3>📌 Что такое медицинская статистика?</h3>
             <p>Это наука, изучающая количественную сторону массовых явлений в здравоохранении. Она позволяет оценить здоровье населения, планировать ресурсы и оценивать эффективность работы медицинских организаций.</p>
-            <div class="example-box">
-                <strong>В Казахстане</strong> основным органом сбора данных является Бюро национальной статистики и Минздрав РК. Ключевые формы отчетности: Форма № 12 (заболеваемость), Форма № 3 (смертность).
-            </div>
+            <div class="example-box"><strong>В Казахстане</strong> основным органом сбора данных является Бюро национальной статистики и Минздрав РК. Ключевые формы отчетности: Форма № 12 (заболеваемость), Форма № 3 (смертность).</div>
         </div>
     </section>
 
     <section id="mod2" style="background: var(--bg-light); padding: 3rem 2rem; border-radius: var(--radius);">
-        <div class="section-header">
-            <h2>Модуль 2. Табличное и графическое представление</h2>
-            <p>Правила построения таблиц и диаграмм</p>
-        </div>
+        <div class="section-header"><h2>Модуль 2. Табличное и графическое представление</h2><p>Правила построения таблиц и диаграмм</p></div>
         <div class="card" style="background: white;">
             <h3>Анатомия таблицы (наведите курсор)</h3>
-            <table class="interactive-table">
-                <thead>
-                    <tr><th colspan="4" data-tooltip="Общий заголовок">Название таблицы</th></tr>
-                    <tr>
-                        <th data-tooltip="Подлежащее (объект)">Строки (Подлежащее)</th>
-                        <th data-tooltip="Сказуемое (показатель)">Графа 1</th>
-                        <th data-tooltip="Сказуемое (показатель)">Графа 2</th>
-                        <th>Итого</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td>1. Лечебный</td><td>120</td><td>60%</td><td>120</td></tr>
-                    <tr><td>2. Фармацевтический</td><td>80</td><td>40%</td><td>80</td></tr>
-                    <tr><td><strong>Итого</strong></td><td><strong>200</strong></td><td><strong>100%</strong></td><td><strong>200</strong></td></tr>
-                </tbody>
-            </table>
+            <div class="table-wrapper">
+                <table class="interactive-table">
+                    <thead>
+                        <tr><th colspan="4" data-tooltip="Общий заголовок">Название таблицы</th></tr>
+                        <tr><th data-tooltip="Подлежащее">Строки (Подлежащее)</th><th data-tooltip="Сказуемое">Графа 1</th><th data-tooltip="Сказуемое">Графа 2</th><th>Итого</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1. Лечебный</td><td>120</td><td>60%</td><td>120</td></tr>
+                        <tr><td>2. Фармацевтический</td><td>80</td><td>40%</td><td>80</td></tr>
+                        <tr><td><strong>Итого</strong></td><td><strong>200</strong></td><td><strong>100%</strong></td><td><strong>200</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
         <div class="card" style="background: white;">
             <h3>Виды таблиц</h3>
             <p><strong>Простые</strong> (один признак), <strong>Групповые</strong> (группировка по одному признаку), <strong>Комбинационные</strong> (два и более связанных признака — самые информативные).</p>
             <p><strong>Правила:</strong> отсутствие явления — прочерк (-), нет данных — «...» или «н.д.», малые числа — «0,0».</p>
         </div>
-        
         <div class="card" style="background: white;">
             <h3>🛠️ Практика: Постройте диаграмму</h3>
-            <div class="tool-input-group">
-                <input type="text" id="label1" value="Лечебный"><input type="number" id="value1" value="120">
-            </div>
-            <div class="tool-input-group">
-                <input type="text" id="label2" value="Фармацевтический"><input type="number" id="value2" value="80">
-            </div>
-            <div class="tool-input-group">
-                <input type="text" id="label3" value="Стоматологический"><input type="number" id="value3" value="60">
-            </div>
+            <div class="tool-input-group"><input type="text" id="label1" value="Лечебный"><input type="number" id="value1" value="120"></div>
+            <div class="tool-input-group"><input type="text" id="label2" value="Фармацевтический"><input type="number" id="value2" value="80"></div>
+            <div class="tool-input-group"><input type="text" id="label3" value="Стоматологический"><input type="number" id="value3" value="60"></div>
             <button class="btn btn-dark" style="width: 100%;" onclick="renderChart()">Построить</button>
             <div id="chart-display"></div>
         </div>
     </section>
 
     <section id="mod3">
-        <div class="section-header">
-            <h2>Модуль 3. Относительные величины</h2>
-            <p>Интенсивные, экстенсивные показатели и показатели наглядности</p>
-        </div>
+        <div class="section-header"><h2>Модуль 3. Относительные величины</h2><p>Интенсивные, экстенсивные показатели и показатели наглядности</p></div>
         <div class="card">
             <h3>📊 Основные виды относительных величин</h3>
             <ul>
@@ -222,10 +220,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
     <section id="mod4" style="background: var(--bg-light); padding: 3rem 2rem; border-radius: var(--radius);">
-        <div class="section-header">
-            <h2>Модуль 4. Средние величины</h2>
-            <p>Средняя арифметическая, взвешенная, мода и медиана</p>
-        </div>
+        <div class="section-header"><h2>Модуль 4. Средние величины</h2><p>Средняя арифметическая, взвешенная, мода и медиана</p></div>
         <div class="card" style="background: white;">
             <h3>📈 Расчет средних величин</h3>
             <p><strong>Средняя арифметическая (M)</strong> = сумма всех значений / количество значений. Для сгруппированных данных используется <strong>средняя взвешенная</strong>.</p>
@@ -235,10 +230,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
     <section id="mod5">
-        <div class="section-header">
-            <h2>Модуль 5. Анализ демографических показателей</h2>
-            <p>Рождаемость, смертность, естественный прирост</p>
-        </div>
+        <div class="section-header"><h2>Модуль 5. Анализ демографических показателей</h2><p>Рождаемость, смертность, естественный прирост</p></div>
         <div class="card">
             <h3>👶 Демографические показатели РК</h3>
             <ul>
@@ -251,24 +243,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
     <section id="mod6" style="background: var(--bg-light); padding: 3rem 2rem; border-radius: var(--radius);">
-        <div class="section-header">
-            <h2>Модуль 6. Дисперсионный анализ (ANOVA)</h2>
-            <p>Сравнение средних значений в нескольких группах</p>
-        </div>
+        <div class="section-header"><h2>Модуль 6. Дисперсионный анализ (ANOVA)</h2><p>Сравнение средних значений в нескольких группах</p></div>
         <div class="card" style="background: white;">
             <h3>📉 Что такое ANOVA?</h3>
             <p>Дисперсионный анализ используется для проверки гипотезы о равенстве средних в трех и более независимых группах. Сравнивается межгрупповая дисперсия с внутригрупповой.</p>
-            <div class="example-box">
-                <strong>Применение:</strong> Сравнение эффективности трех разных препаратов от давления.
-            </div>
+            <div class="example-box"><strong>Применение:</strong> Сравнение эффективности трех разных препаратов от давления.</div>
         </div>
     </section>
 
     <section id="mod7">
-        <div class="section-header">
-            <h2>Модуль 7. Корреляционный и регрессионный анализ</h2>
-            <p>Выявление связей и прогнозирование</p>
-        </div>
+        <div class="section-header"><h2>Модуль 7. Корреляционный и регрессионный анализ</h2><p>Выявление связей и прогнозирование</p></div>
         <div class="card">
             <h3>🔗 Корреляция и Регрессия</h3>
             <p><strong>Корреляция</strong> оценивает силу и направление связи между признаками (коэффициент Пирсона r от -1 до +1).</p>
@@ -277,24 +261,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
     <section id="mod8" style="background: var(--bg-light); padding: 3rem 2rem; border-radius: var(--radius);">
-        <div class="section-header">
-            <h2>Модуль 8. Методические подходы к анализу</h2>
-            <p>Стандартизация, оценка достоверности</p>
-        </div>
+        <div class="section-header"><h2>Модуль 8. Методические подходы к анализу</h2><p>Стандартизация, оценка достоверности</p></div>
         <div class="card" style="background: white;">
             <h3>⚖️ Метод стандартизации</h3>
             <p>Используется для устранения влияния неоднородности состава населения (например, разного возраста) при сравнении показателей.</p>
-            <div class="example-box">
-                <strong>Пример из РК:</strong> В Костанайской области доля пожилых людей выше (11%), чем в г. Астана (4,6%). Без стандартизации может показаться, что заболеваемость в Костанае выше только из-за того, что там живет больше стариков.
-            </div>
+            <div class="example-box"><strong>Пример из РК:</strong> В Костанайской области доля пожилых людей выше (11%), чем в г. Астана (4,6%). Без стандартизации может показаться, что заболеваемость в Костанае выше только из-за того, что там живет больше стариков.</div>
         </div>
     </section>
 
     <section id="mod9">
-        <div class="section-header">
-            <h2>Модуль 9. Цифровое здравоохранение и искусственный интеллект</h2>
-            <p>Как современные технологии меняют медицину</p>
-        </div>
+        <div class="section-header"><h2>Модуль 9. Цифровое здравоохранение и искусственный интеллект</h2><p>Как современные технологии меняют медицину</p></div>
         <div class="card">
             <h3>🤖 Факты: Зачем врачу искусственный интеллект?</h3>
             <p>Современная медицина генерирует огромные объемы данных (ЭМК, снимки МРТ, генетические тесты). Человек не может обработать их вручную. На помощь приходит ИИ, который позволяет:</p>
@@ -310,27 +286,64 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section id="quiz" style="background: #e7f1ff; padding: 3rem 2rem; border-radius: var(--radius);">
         <div class="section-header">
             <h2>Итоговый тест</h2>
-            <p>Проверьте свои знания по всем модулям</p>
+            <p>Проверьте свои знания по всем модулям (8 вопросов)</p>
         </div>
-        <div class="card" style="background: white; margin-bottom: 1rem;">
-            <p><strong>Вопрос 1:</strong> Что показывает интенсивный показатель?</p>
-            <div class="quiz-option" onclick="checkAnswer(this, false, 'q1', 'Частоту явления в среде')">Долю части в целом</div>
-            <div class="quiz-option" onclick="checkAnswer(this, true, 'q1', 'Частоту явления в среде')">Частоту явления в среде</div>
-            <div class="feedback" id="feedback-q1"></div>
-        </div>
-        <div class="card" style="background: white;">
-            <p><strong>Вопрос 2:</strong> Какой метод используется для устранения влияния возрастной структуры при сравнении заболеваемости?</p>
-            <div class="quiz-option" onclick="checkAnswer(this, false, 'q2', 'Метод стандартизации')">Дисперсионный анализ</div>
-            <div class="quiz-option" onclick="checkAnswer(this, true, 'q2', 'Метод стандартизации')">Метод стандартизации</div>
-            <div class="feedback" id="feedback-q2"></div>
+        
+        <div class="quiz-grid">
+            <div class="quiz-card">
+                <p><strong>1.</strong> Что показывает интенсивный показатель?</p>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q1', 'Частоту явления в среде')">Долю части в целом</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q1', 'Частоту явления в среде')">Частоту явления в среде</div>
+                <div class="feedback" id="feedback-q1"></div>
+            </div>
+            <div class="quiz-card">
+                <p><strong>2.</strong> Какой вид статистической таблицы содержит два и более связанных признака?</p>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q2', 'Комбинационная')">Простая</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q2', 'Комбинационная')">Групповая</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q2', 'Комбинационная')">Комбинационная</div>
+                <div class="feedback" id="feedback-q2"></div>
+            </div>
+            <div class="quiz-card">
+                <p><strong>3.</strong> Какой метод используется для устранения влияния возрастной структуры при сравнении заболеваемости?</p>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q3', 'Метод стандартизации')">Дисперсионный анализ</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q3', 'Метод стандартизации')">Метод стандартизации</div>
+                <div class="feedback" id="feedback-q3"></div>
+            </div>
+            <div class="quiz-card">
+                <p><strong>4.</strong> Что такое медиана (Me)?</p>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q4', 'Значение, делящее упорядоченный ряд пополам')">Наиболее часто встречающееся значение</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q4', 'Значение, делящее упорядоченный ряд пополам')">Значение, делящее упорядоченный ряд пополам</div>
+                <div class="feedback" id="feedback-q4"></div>
+            </div>
+            <div class="quiz-card">
+                <p><strong>5.</strong> По какой формуле рассчитывается младенческая смертность?</p>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q5', '(Умершие до 1 года / Родившиеся живыми) × 1000')">(Число умерших за год / Среднегодовая численность) × 1000</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q5', '(Умершие до 1 года / Родившиеся живыми) × 1000')">(Умершие до 1 года / Родившиеся живыми) × 1000</div>
+                <div class="feedback" id="feedback-q5"></div>
+            </div>
+            <div class="quiz-card">
+                <p><strong>6.</strong> Для чего используется дисперсионный анализ (ANOVA)?</p>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q6', 'Для сравнения средних значений в трех и более группах')">Для прогнозирования заболеваемости</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q6', 'Для сравнения средних значений в трех и более группах')">Для сравнения средних значений в трех и более группах</div>
+                <div class="feedback" id="feedback-q6"></div>
+            </div>
+            <div class="quiz-card">
+                <p><strong>7.</strong> Что означает коэффициент корреляции, близкий к -1?</p>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q7', 'Сильную обратную связь')">Сильную прямую связь</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q7', 'Сильную обратную связь')">Сильную обратную связь</div>
+                <div class="feedback" id="feedback-q7"></div>
+            </div>
+            <div class="quiz-card">
+                <p><strong>8.</strong> Какая технология ИИ позволяет распознавать опухоли на медицинских снимках?</p>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q8', 'Нейросети (глубокое обучение)')">Блокчейн</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q8', 'Нейросети (глубокое обучение)')">Нейросети (глубокое обучение)</div>
+                <div class="feedback" id="feedback-q8"></div>
+            </div>
         </div>
     </section>
 
     <section id="downloads">
-        <div class="section-header">
-            <h2>Центр загрузок: 8 лекций</h2>
-            <p>Скачайте оригинальные презентации PowerPoint</p>
-        </div>
+        <div class="section-header"><h2>Центр загрузок: 8 лекций</h2><p>Скачайте оригинальные презентации PowerPoint</p></div>
         <div class="download-grid">
             <div class="download-item"><h4>📊 1. Основы статистики</h4><button class="btn btn-primary" onclick="downloadFile('osnovy-statistiki.ppt')">Скачать</button></div>
             <div class="download-item"><h4>📈 2. Средние величины</h4><button class="btn btn-primary" onclick="downloadFile('srednie-velichiny.ppt')">Скачать</button></div>
@@ -345,7 +358,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <!-- Плавающая кнопка WhatsApp -->
-<a href="https://wa.me/77777717707" class="whatsapp-float" target="_blank" title="Создание курсов: написать в WhatsApp">
+<a href="https://wa.me/77777717707" class="whatsapp-float" target="_blank" title="Заказать интерактивный курс обучения по моим материалам">
     <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
         <path d="M16 2a13 13 0 0 0-11.1 19.7L3 29l7.5-1.9A13 13 0 1 0 16 2zm0 23.8c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4 1 1.1-3.9-.3-.4a11 11 0 1 1 9 6z"/>
         <path d="M22.6 18.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.4.2-.7.1-1.9-.9-3.1-1.6-4.3-3.6-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.1 3 .1.2 1.9 3 4.7 4.2.7.3 1.2.4 1.6.5.7.1 1.3.1 1.8 0 .5-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/>
@@ -354,7 +367,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <footer>
     <p>© 2026 Интерактивный курс «Медицинская статистика РК». Все материалы подготовлены для образовательных целей.</p>
-    <p style="margin-top: 10px; font-size: 0.85rem;">Для создания подобных курсов: <a href="https://wa.me/77777717707" target="_blank" style="color: #28a745; text-decoration: none; font-weight: bold;">написать в WhatsApp</a></p>
+    <p style="margin-top: 10px; font-size: 0.85rem;">
+        <strong>Заказать интерактивный курс обучения по моим материалам:</strong> 
+        <a href="https://wa.me/77777717707" target="_blank" style="color: #28a745; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 5px;">
+            написать в WhatsApp
+        </a>
+    </p>
 </footer>
 
 <script>
